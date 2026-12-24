@@ -115,7 +115,7 @@ AI 长话用一则虚构的会议通知。删掉套话，保留时间的变化�
 - [ESA 的宇宙微波背景说明](https://www.esa.int/media/about-us/directorates/science/planck/the-cosmic-microwave-background-temperature-and-polarisation)与[温度两点相关函数的定义，第 11 页](https://arxiv.org/pdf/astro-ph/0605135#page=11)。全天图记录从各方向抵达的早期宇宙之光。由远景转到全天观测时，保留观察者的位置，避免画成宇宙外壳。
 - [原子核内部的层次](https://www.energy.gov/science/articles/universities-and-doe-national-laboratories-join-forces-understand-nucleus-atom)与 [CERN 对相互作用统一的介绍](https://home.cern/science/physics/unified-forces/)。电弱统一有实验支持，更进一步的大一统仍在探索中。
 - 开头的三根线对比设备端的接口形状，可参考 [USB-IF 对 USB-C 的说明](https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf#page=3)。后半段的万能转接头展示旅行时电源插头和墙上插座的配对。
-- [制作记录](../media.md)保留了本次采用的方法。每段用少量关键图和一份任务单交给 Flow，连续动作沿用上一镜尾帧，失手时只补该镜。玩具和场景可用 AI 影像，球位、积木的连接和文字删减用可精确控制的动画，宇宙微波背景用观测图。
+- [制作记录](../media.md)保留了当前采用的方法。每段用少量关键图和一份任务单交给 Flow，连续动作沿用上一镜尾帧，失手时只补该镜。玩具和场景可用 AI 影像，球位、积木的连接和文字删减用可精确控制的动画，宇宙微波背景用观测图。
 
 </details>
 
