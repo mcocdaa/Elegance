@@ -1,0 +1,13 @@
+{
+  "name": "elegance",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/pack.py",
+    "test": "python3 scripts/pack.py && node tests/show.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.0.8",
+    "jsdom": "29.1.1"
+  },
+  "packageManager": "pnpm@11.7.0"
+}

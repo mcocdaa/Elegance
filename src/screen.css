@@ -1,0 +1,35 @@
+* { box-sizing:border-box }
+:root { --paper:#f7f5ef; --ink:#1b2928; --panel:#fffcf7; --muted:#58655f; --line:#dadbd5; --accent:#ac351e }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.5 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; overflow:hidden }
+.sr { position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap }
+body.quiet,body.blank { cursor:none }
+main { position:fixed;inset:0;display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom }
+#stage { display:block; width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);height:auto }
+@media (orientation:portrait) {
+  #stage { width:min(100vw,60vh);width:min(100vw,60dvh) }
+}
+#notice { position:fixed; left:50%; top:3%; transform:translateX(-50%); padding:9px 18px; background:var(--panel); border-radius:9px; text-align:center }
+button { appearance:none; border:none; font:inherit; background:transparent; color:inherit; border-radius:9px; cursor:pointer; min-height:42px; min-width:42px }
+button:focus-visible { outline:2px solid var(--accent);outline-offset:2px }
+button:disabled { opacity:.29;cursor:default }
+button:not(:disabled):hover { background:color-mix(in srgb, currentColor 7%, transparent) }
+svg { display:block; width:20px;height:20px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.65 }
+#tools { position:fixed; bottom:max(14px,env(safe-area-inset-bottom)); right:max(18px,env(safe-area-inset-right));display:flex;gap:1px;padding:3px;background:color-mix(in srgb, var(--panel) 94%,transparent);box-shadow:0 1px 18px #1414100d; border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:14px }
+#stage[hidden], #tools[hidden] { display:none }
+@media(prefers-reduced-motion:no-preference){ #tools { transition:opacity .25s ease } }
+@media (hover:hover){ .quiet #tools:not(:focus-within):not(:hover) { opacity:0; pointer-events:none } }
+#tools:focus-within, dialog { cursor:auto }
+#tools button,header button { display:grid;place-items:center;position:relative }
+#tools button:is(:hover,:focus-visible)::after { content:attr(data-tip);position:absolute;bottom:calc(100% + 9px);white-space:nowrap;font-size:13px;background:var(--ink);color:var(--panel);padding:4px 10px;border-radius:6px }
+#full::after { right:0 }
+dialog { width:min(520px,92vw);max-height:90vh;max-height:90dvh; border:none;border-radius:20px;padding:22px 30px;background:var(--panel);color:var(--ink);box-shadow:0 25px 90px #111d1930;overscroll-behavior:contain }
+dialog::backdrop { background:#13211f5c;backdrop-filter:blur(8px) }
+dialog header { display:flex;align-items:center;justify-content:space-between }
+h2 { font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:500;font-size:26px;margin:0 }
+#choices { display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;border-block:1px solid var(--line);padding:12px 0;margin:14px 0 }
+#choices button { text-align:left;padding:5px 14px }
+#choices [aria-current] { color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent) }
+.keys { color:var(--muted);font-size:14px;margin:5px 0 }
+#import { padding:0;color:var(--accent);font-size:14px }
+@media (prefers-color-scheme:dark) { :root { --panel:#1c2322; --ink:#f6f5ee; --muted:#ccd2cc; --line:#455450; --accent:#ffa18a } }
+@media (max-width:475px){ dialog{padding:16px 18px} #choices button{padding:4px 10px} #choices{gap:2px 4px} button{ min-width:44px;min-height:44px } }

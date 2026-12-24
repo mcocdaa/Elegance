@@ -1,0 +1,18 @@
+name: Repository checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check document links and local assets
+        run: python3 tests/check_repository.py
+      - name: Check JavaScript syntax
+        run: |
+          for file in src/*.js src/art/*.js tests/*.cjs; do
+            node --check "$file"
+          done

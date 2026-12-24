@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>“优雅”</title>
+  <!-- Planck CMB © ESA and the Planck Collaboration. Displayed with an oval crop.
+       https://www.esa.int/ESA_Multimedia/Images/2013/03/Planck_CMB
+       https://creativecommons.org/licenses/by-sa/3.0/igo/ -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="screen.css">
+</head>
+<body>
+  <main>
+    <h1 class="sr">“优雅”</h1>
+    <canvas id="stage" width="1920" height="1080" role="img" aria-label="“优雅”" hidden></canvas>
+    <p id="spoken" class="sr" role="status" aria-atomic="true"></p>
+    <p id="notice" role="status" hidden></p>
+  </main>
+  <nav id="tools" aria-label="演示控制" hidden>
+    <button id="menu" aria-label="话题" aria-haspopup="dialog" data-tip="话题 · M"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+    <button id="back" aria-label="上一步" data-tip="上一步 · ←"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button id="pause" aria-label="暂停" data-tip="暂停 · P"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <button id="replay" aria-label="重播" data-tip="重播 · R"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.5 8"/></svg></button>
+    <button id="next" aria-label="下一步" data-tip="下一步 · →"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button id="full" aria-label="全屏" data-tip="全屏 · F"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></svg></button>
+  </nav>
+  <dialog id="topics" aria-labelledby="title">
+    <header><h2 id="title">话题</h2>
+      <button id="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </header>
+    <div id="choices"></div>
+    <div class="keys">← → 翻页　空格继续　P 暂停　R 重播　F 全屏</div>
+    <div class="keys">点画面前进，左右滑动翻页。缺球时可点选位置。</div>
+    <button id="import">更换恐龙短片</button>
+    <input type="file" accept="video/*" hidden id="file">
+  </dialog>
+  <div hidden>
+    <img id="start" src="../assets/flow/01-dinosaur-to-giraffe/01-start.png" alt="">
+    <img id="end" src="../assets/flow/01-dinosaur-to-giraffe/02-end.png" alt="">
+    <img id="map" src="../assets/planck.jpg" alt="">
+    <img id="human" src="../assets/human.png" alt="">
+    <img id="adapter" src="../assets/travel-adapter.png" alt="">
+    <video id="clip" src="../assets/flow/01-dinosaur-to-giraffe/change.mp4" playsinline muted preload="auto"></video>
+  </div>
+  <script src="art/blocks.js"></script>
+  <script src="art/objects.js"></script>
+  <script src="art/form.js"></script>
+  <script src="art/scale.js"></script>
+  <script src="art/tower.js"></script>
+  <script src="art/discussion.js"></script>
+  <script src="show.js"></script>
+</body>
+</html>
