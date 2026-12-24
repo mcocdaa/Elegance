@@ -1,10 +1,14 @@
 # “优雅” · Elegance
 
+[在线放映](https://mcocdaa.github.io/Elegance/) · [下载正式版 HTML](https://github.com/mcocdaa/Elegance/releases/latest/download/elegance.html) · [历史版本](https://github.com/mcocdaa/Elegance/releases)
+
 一场关于优雅的现场讨论。积木拼成小火车，一颗球排成一朵花，镜头从仰望星空的人移向银河，又回到夸克。我们从这些画面出发，聊聊如何用更少的规则解释更多的事。
 
 [读讨论稿](docs/designs/discussion.md) · [查看素材与来源](docs/media.md) · [文档索引](docs/README.md)
 
 ## 直接打开
+
+现场放映可以提前下载 `elegance.html`，断网后用浏览器打开。
 
 克隆仓库或下载并解压后，用浏览器打开 [src/index.html](src/index.html)。保留 `src/` 与 `assets/` 的相对位置即可离线使用。放映无需安装依赖或启动服务器。
 
@@ -43,6 +47,21 @@ pnpm test
 ```
 
 测试会先重建单文件，再用 jsdom 和 Canvas 检查横竖屏画面、翻页、缺球互动、短片控制与留白。视频播放事件由测试模拟，现场放映前可按 `M` 选“两只恐龙”，前进两步检查真实播放。
+
+## 发布演示
+
+只有推送新的 `v*` 标签才会发布。分支提交与 PR 只运行检查，方便在准备下一版时继续使用当前放映链接。选定要发布的提交后，换用尚未使用的版本号。
+
+```sh
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+[发布流程](.github/workflows/release.yml)先检查源码、打包并运行交互测试。通过后，同一份 HTML 用作 Pages 首页和 GitHub Release 的 `elegance.html` 附件。原来的 `/Elegance/src/` 链接会跳到首页。
+
+带连字符的标签（如 `v1.1.0-rc.1`）也会更新在线放映，但在 Releases 中标为预发布。页首的下载链接始终指向最新正式版。
+
+仓库的 Pages 来源设为 GitHub Actions，`github-pages` 环境只允许 `v*` 标签部署。检查失败时线上版本保持不变。网络中断可在 Actions 中重跑失败的任务。修改内容后用新标签发布。
 
 ## 素材署名
 

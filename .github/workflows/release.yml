@@ -1,0 +1,87 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: elegance-pages
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.event.created
+    uses: ./.github/workflows/checks.yml
+
+  build:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test
+      - name: Prepare the slideshow and redirect existing bookmarks
+        run: |
+          mkdir -p _site/src
+          cp '“优雅”.html' _site/index.html
+          echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><title>“优雅”</title><a href="../">“优雅”</a>' > _site/src/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      GH_REPO: ${{ github.repository }}
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+      - name: Extract the tested homepage for offline use
+        run: |
+          tar -xOf artifact.tar ./index.html > elegance.html
+          test -s elegance.html
+          sha256sum elegance.html
+      - name: Stage the download before switching the live site
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if ! draft=$(gh release view "$tag" --json isDraft --jq .isDraft); then
+            flags=()
+            if [[ "$tag" == *-* ]]; then flags+=(--prerelease); fi
+            gh release create "$tag" --draft --verify-tag "${flags[@]}" \
+              --title "“优雅” $tag" --notes '下载下方的 `elegance.html`，用浏览器打开即可离线放映。'
+            draft=true
+          fi
+          echo "draft=$draft" >> "$GITHUB_OUTPUT"
+          if [[ "$draft" == true ]]; then
+            gh release upload "$tag" elegance.html --clobber
+          else
+            gh release download "$tag" -p elegance.html -O published.html
+            cmp elegance.html published.html
+          fi
+      - id: pages
+        uses: actions/deploy-pages@v5
+      - name: Publish the download
+        if: steps.release.outputs.draft == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "$GITHUB_REF_NAME" --draft=false --verify-tag
